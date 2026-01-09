@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        width: 90%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-size: 16px;
+    }
+
+    button {
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e63950;
+        transform: scale(1.05);
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 20px;
+        font-weight: bold;
+        color: #ff4d6d;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff4d6d;
+        transform: rotate(45deg);
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        background: #ff4d6d;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+
+    @keyframes floatUp {
+        0% {
+            bottom: -50px;
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.8;
+        }
+        100% {
+            bottom: 110%;
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>I'm Truly Sorry sheeee ❤️</h1>
+    <p>
+        I know I made mistakes, and I know words can’t undo.  
+        But please believe me when I say that hurting you was never my intention joke
+        ra gyud to nako sheee sorry kaayo sheee about gabie pasensya sungogan kayko
+        huhuuh.
+    </p>
+    <p>
+        Sorry kaayo sheee idk unsa imo nasuk.an but i just want to say sorry
+        sheeee ambot oii nindot mn gd ka sungogon cutiieee kaayo hahah
+        sunod shee d na ko manungog kaayo sorry i hope this simple website ma okay
+        ka ani sorry my sheeeee ❤️❤️
+    </p>
+
+    <button onclick="showMessage()">Forgive Me?</button>
+
+    <div class="hidden-message" id="message">
+        Thank you for giving me a chance 💖  
+        I promise to do better.
+        d na kayko manungog sheee huhuh.
+    </div>
+</div>
+
+<script>
+    function showMessage() {
+        document.getElementById("message").style.display = "block";
+        createHearts();
+    }
+
+    function createHearts() {
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
